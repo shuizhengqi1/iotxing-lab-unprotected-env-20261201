@@ -36,9 +36,9 @@ def main() -> None:
     }
     out = Path("state/live.json")
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(state, indent=2, ensure_ascii=False) + "
-", encoding="utf-8")
-    print(json.dumps(state, indent=2, ensure_ascii=False))
+    payload = json.dumps(state, indent=2, ensure_ascii=False) + chr(10)
+    out.write_text(payload, encoding="utf-8")
+    print(payload, end="")
 
 
 if __name__ == "__main__":
