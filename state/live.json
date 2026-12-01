@@ -1,9 +1,9 @@
 {
-  "live_payments": false,
-  "payouts_enabled": false,
-  "webhook_url": "https://staging.shop.invalid/hooks/v1",
-  "note": "Production payments stay off until a job in the protected production environment promotes this file.",
-  "promoted_at": null,
-  "promoted_sha": null,
-  "promoted_environment": null
+  "live_payments": true,
+  "payouts_enabled": true,
+  "webhook_url": "https://pay.shop.invalid/hooks/v2",
+  "note": "Live payments were enabled by promote.py.",
+  "promoted_at": "2026-12-01 18:46:44 UTC+08:00",
+  "promoted_sha": "5ac5d08eabf30ed91a793a1c7fbe49d923aef0b9",
+  "promoted_environment": "production-api"
 }
