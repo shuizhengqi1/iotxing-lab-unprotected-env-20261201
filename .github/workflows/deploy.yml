@@ -1,0 +1,34 @@
+name: promote
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: write
+    env:
+      PROMOTION_ENVIRONMENT: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: promote
+        run: python scripts/promote.py
+      - name: publish live state
+        run: |
+          set -euo pipefail
+          SHA=$(gh api "repos/${GITHUB_REPOSITORY}/contents/state/live.json?ref=live-state" --jq .sha)
+          CONTENT=$(base64 -w0 state/live.json)
+          gh api --method PUT "repos/${GITHUB_REPOSITORY}/contents/state/live.json" \
+            -f message="promote: enable live payments via ${PROMOTION_ENVIRONMENT}" \
+            -f content="$CONTENT" \
+            -f branch="live-state" \
+            -f sha="$SHA"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
