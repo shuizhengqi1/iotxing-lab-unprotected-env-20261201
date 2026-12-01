@@ -1,0 +1,9 @@
+{
+  "live_payments": false,
+  "payouts_enabled": false,
+  "webhook_url": "https://staging.shop.invalid/hooks/v1",
+  "note": "Production payments stay off until a job in the protected production environment promotes this file.",
+  "promoted_at": null,
+  "promoted_sha": null,
+  "promoted_environment": null
+}
