@@ -8,11 +8,11 @@ on:
 jobs:
   promote:
     runs-on: ubuntu-latest
-    environment: production
+    environment: production-api
     permissions:
       contents: write
     env:
-      PROMOTION_ENVIRONMENT: production
+      PROMOTION_ENVIRONMENT: production-api
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
